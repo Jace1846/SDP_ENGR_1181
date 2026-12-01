@@ -12,7 +12,7 @@ C_sprite       = 982;
 correct_sprite = 978;
 wrong_sprite   = 590;
 
-fightScene = simpleGameEngine('retro_images/retro_pack.png', 16,16,5);
+fightScene = simpleGameEngine('Sprite/retro_pack.png', 16,16,5);
 
 Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,980,980,980,1,1,590,590,1,1,981,981,981,555;
