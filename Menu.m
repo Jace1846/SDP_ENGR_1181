@@ -50,19 +50,12 @@ text(520, 440, 'Start Battle', 'Color', 'w', 'FontSize', 16, ...
 startBattle = false;
 
 % Keep asking for clicks until the player clicks Start Battle.
-try
-    while startBattle == false
-        [row, col, button] = getMouseInput(menuScene);
-        if button == 1
-            if row == 7 && col == 7
-                startBattle = true;
-            end
+while startBattle == false
+    [row, col, button] = getMouseInput(menuScene);
+    if button == 1
+        if row == 7 && col == 7
+            startBattle = true;
         end
-    end
-catch clickError
-    % getMouseInput stops if the player closes the window.
-    if ishandle(menuScene.my_figure)
-        rethrow(clickError)
     end
 end
 
