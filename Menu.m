@@ -36,6 +36,13 @@ startCol = 7;
 Board(startRow, startCol) = correct_sprite;
 drawScene(menuScene, Board)
 
+
+
+
+
+
+
+
 menuFigure = menuScene.my_figure;
 tileSize = menuScene.sprite_width * menuScene.zoom;
 text((startCol - 0.5) * tileSize, (startRow - 1.5) * tileSize, ...
