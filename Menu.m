@@ -31,4 +31,32 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
 
+startRow = 7;
+startCol = 7;
+Board(startRow, startCol) = correct_sprite;
 drawScene(menuScene, Board)
+
+menuFigure = menuScene.my_figure;
+tileSize = menuScene.sprite_width * menuScene.zoom;
+text((startCol - 0.5) * tileSize, (startRow - 1.5) * tileSize, ...
+    'Start Battle', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 16);
+
+startBattle = false;
+while isgraphics(menuFigure, 'figure') && ~startBattle
+    try
+        [row, col, button] = getMouseInput(menuScene);
+    catch mouseError
+        % Closing the figure interrupts getMouseInput.
+        if isgraphics(menuFigure, 'figure')
+            rethrow(mouseError)
+        end
+        break
+    end
+
+    startBattle = isequal(button, 1) && ...
+        isequal(row, startRow) && isequal(col, startCol);
+end
+
+if startBattle
+    close(menuFigure)
+end
