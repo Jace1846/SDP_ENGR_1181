@@ -31,39 +31,39 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
 
-startRow = 7;
-startCol = 7;
-Board(startRow, startCol) = correct_sprite;
+
+
+
+
+
+
+
+% Put the Start Battle sprite in row 7, column 7.
+Board(7, 7) = correct_sprite;
 drawScene(menuScene, Board)
-
-
-
-
-
-
-
-
-menuFigure = menuScene.my_figure;
-tileSize = menuScene.sprite_width * menuScene.zoom;
-text((startCol - 0.5) * tileSize, (startRow - 1.5) * tileSize, ...
-    'Start Battle', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 16);
+text(520, 440, 'Start Battle', 'Color', 'w', 'FontSize', 16, ...
+    'HorizontalAlignment', 'center');
 
 startBattle = false;
-while isgraphics(menuFigure, 'figure') && ~startBattle
-    try
-        [row, col, button] = getMouseInput(menuScene);
-    catch mouseError
-        % Closing the figure interrupts getMouseInput.
-        if isgraphics(menuFigure, 'figure')
-            rethrow(mouseError)
-        end
-        break
-    end
 
-    startBattle = isequal(button, 1) && ...
-        isequal(row, startRow) && isequal(col, startCol);
+% Keep asking for clicks until the player clicks Start Battle.
+try
+    while startBattle == false
+        [row, col, button] = getMouseInput(menuScene);
+        if button == 1
+            if row == 7 && col == 7
+                startBattle = true;
+            end
+        end
+    end
+catch clickError
+    % getMouseInput stops if the player closes the window.
+    if ishandle(menuScene.my_figure)
+        rethrow(clickError)
+    end
 end
 
+% Close the menu before Main opens the battle.
 if startBattle
-    close(menuFigure)
+    close(menuScene.my_figure)
 end
