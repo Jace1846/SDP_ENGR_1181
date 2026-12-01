@@ -38,20 +38,17 @@ Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
 Board(12:13, 9:12) = 1;
 drawScene(fightScene, Board)
 
-% The first question goes with the first answer, and so on.
-% These three lines of text change for each card.
-questionText = text(650, 920, '', 'Color', 'w', 'FontSize', 14);
-answerText = text(650, 1000, '', 'Color', 'y', 'FontSize', 14);
-resultText = text(110, 760, '', 'Color', 'w', 'FontSize', 14);
 
-for card = 1:10
-    questionText.String = questions(card);
-    answerText.String = '';
-    resultText.String = '';
+%----fight logic------
+
+card = 1;
+while card <= 10
+    questionText = text(650, 920, questions(card), 'Color', 'w', 'FontSize', 14);
+    answerText = text(650, 1000, '', 'Color', 'y', 'FontSize', 14);
     answer = '';
     done = false;
 
-    % Read one key at a time, just like the first one-card version.
+    % Read keys until the player presses Enter.
     while done == false
         key = getKeyboardInput(fightScene);
 
@@ -59,18 +56,28 @@ for card = 1:10
             done = true;
         elseif length(key) == 1
             answer = [answer key];
+
+            % Erase the old answer text and draw it again with the new letter.
+            delete(answerText)
+            answerText = text(650, 1000, answer, 'Color', 'y', 'FontSize', 14);
         end
-
-        answerText.String = answer;
     end
 
-    % Check the answer before showing the next card.
+    % Show the result in green or red.
     if answer == answers(card)
-        resultText.String = 'You are right!';
-        resultText.Color = 'g';
+        resultText = text(110, 760, 'You are right!', 'Color', 'g', 'FontSize', 14);
     else
-        resultText.String = "Correct answer: " + answers(card);
-        resultText.Color = 'r';
+        resultText = text(110, 760, "Correct answer: " + answers(card), ...
+            'Color', 'r', 'FontSize', 14);
     end
+
     pause(2)
+
+    % Erase this card's text before drawing the next card.
+    if card < 10
+        delete(questionText)
+        delete(answerText)
+        delete(resultText)
+    end
+    card = card + 1;
 end

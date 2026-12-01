@@ -49,7 +49,7 @@ text(520, 440, 'Start Battle', 'Color', 'w', 'FontSize', 16, ...
 
 startBattle = false;
 
-% Keep asking for clicks until the player clicks Start Battle.
+% Keep asking for clicks we click Start Battle.
 while startBattle == false
     [row, col, button] = getMouseInput(menuScene);
     if button == 1
@@ -59,7 +59,3 @@ while startBattle == false
     end
 end
 
-% Close the menu before Main opens the battle.
-if startBattle
-    close(menuScene.my_figure)
-end
