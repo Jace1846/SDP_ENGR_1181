@@ -2,7 +2,4 @@ clc
 clear
 
 Menu
-
-if startBattle
-    BattleScreen
-end
+BattleScreen()

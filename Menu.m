@@ -38,6 +38,9 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 
 
 
+
+%---------------Button for the battle to start do not touch!!!!!!
+
 % Put the Start Battle sprite in row 7, column 7.
 Board(7, 7) = correct_sprite;
 drawScene(menuScene, Board)

@@ -1,3 +1,16 @@
+function BattleScreen(questions, answers)
+% Use these sample cards until the menu sends its own cards.
+if nargin == 0
+    questions = ["7 x 8?", "6 x 4?", "9 + 5?", "15 - 8?", "12 / 3?", ...
+                 "3 x 5?", "21 / 7?", "18 - 7?", "8 + 9?", "4 x 9?"];
+    answers = ["56", "24", "14", "7", "4", "15", "3", "11", "17", "36"];
+end
+
+% The battle needs ten questions and ten answers.
+if length(questions) ~= 10 || length(answers) ~= 10
+    error('Enter 10 questions and 10 answers.')
+end
+
 blank_sprite   = 1;
 wall_sprite    = 555;
 player_sprite  = 243;
@@ -26,38 +39,47 @@ Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,1,1,243,243,1,1,982,856,856,856,856,982,555;
     555,555,555,555,555,555,555,555,555,555,555,555,555,555];
 
-% ---- Part 4 ----
-question = 'What is 7 x 8?';
-correctAnswer = "56";
 
-Board(12:13, 9:12) = 1;          
+
+
+
+Board(12:13, 9:12) = 1;
 drawScene(fightScene, Board)
 
-text(650, 920, question, 'Color', 'w', 'FontSize', 14)    
+% The first question goes with the first answer, and so on.
+% These three lines of text change for each card.
+questionText = text(650, 920, '', 'Color', 'w', 'FontSize', 14);
+answerText = text(650, 1000, '', 'Color', 'y', 'FontSize', 14);
+resultText = text(110, 760, '', 'Color', 'w', 'FontSize', 14);
 
-answer = '';
-key = '';
+for card = 1:10
+    questionText.String = questions(card);
+    answerText.String = '';
+    resultText.String = '';
+    answer = '';
+    done = false;
 
-typed = text(650, 1000, '', 'Color', 'y', 'FontSize', 14); 
+    % Read one key at a time, just like the first one-card version.
+    while done == false
+        key = getKeyboardInput(fightScene);
 
+        if key == "return"
+            done = true;
+        elseif length(key) == 1
+            answer = [answer key];
+        end
 
-done = false;
-
-while done == false
-    key = getKeyboardInput(fightScene);     % wait for a key
-
-    if key == "return"                % Enter was pressed
-        done = true;
-        
-    elseif length(key) == 1                 % a letter or number
-        answer = [answer key];
-        typed.String = answer;              % show it in the box
+        answerText.String = answer;
     end
-end
 
-% check your answer!
-if answer == correctAnswer
-    text(650, 760, 'you are right', 'Color', 'g', 'FontSize', 14)
-else
-    text(650, 760, 'you are wrong', 'Color', 'r', 'FontSize', 14)
+    % Check the answer before showing the next card.
+    if answer == answers(card)
+        resultText.String = 'You are right!';
+        resultText.Color = 'g';
+    else
+        resultText.String = "Correct answer: " + answers(card);
+        resultText.Color = 'r';
+    end
+    pause(2)
+end
 end
