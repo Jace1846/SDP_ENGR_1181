@@ -2,4 +2,4 @@ clc
 clear
 
 Menu
-BattleScreen()
+BattleScreen

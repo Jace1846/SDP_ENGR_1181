@@ -1,14 +1,8 @@
-function BattleScreen(questions, answers)
 % Use these sample cards until the menu sends its own cards.
-if nargin == 0
+if ~exist('questions', 'var') || ~exist('answers', 'var')
     questions = ["7 x 8?", "6 x 4?", "9 + 5?", "15 - 8?", "12 / 3?", ...
                  "3 x 5?", "21 / 7?", "18 - 7?", "8 + 9?", "4 x 9?"];
     answers = ["56", "24", "14", "7", "4", "15", "3", "11", "17", "36"];
-end
-
-% The battle needs ten questions and ten answers.
-if length(questions) ~= 10 || length(answers) ~= 10
-    error('Enter 10 questions and 10 answers.')
 end
 
 blank_sprite   = 1;
@@ -81,5 +75,4 @@ for card = 1:10
         resultText.Color = 'r';
     end
     pause(2)
-end
 end
