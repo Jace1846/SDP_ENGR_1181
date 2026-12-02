@@ -42,10 +42,10 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 %---------------Button for the battle to start do not touch!!!!!!
 
 % Put the Start Battle sprite in row 7, column 7.
-Board(7, 7) = correct_sprite;
+Board(3, 12) = correct_sprite;
 drawScene(menuScene, Board)
 
-text(800, 100, 'Start Battle', 'Color', 'w', 'FontSize', 16);
+text(780, 100, 'Start Battle', 'Color', 'w', 'FontSize', 16);
 
 startBattle = false;
 
@@ -53,7 +53,7 @@ startBattle = false;
 while startBattle == false
     [row, col, button] = getMouseInput(menuScene);
     if button == 1
-        if row == 7 && col == 7
+        if row == 3 && col == 12
             startBattle = true;
         end
     end
