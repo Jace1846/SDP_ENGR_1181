@@ -46,6 +46,8 @@ Board(3, 12) = correct_sprite;
 drawScene(menuScene, Board)
 
 text(780, 100, 'Start Battle', 'Color', 'w', 'FontSize', 16);
+text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 12);
+text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
 
 startBattle = false;
 
