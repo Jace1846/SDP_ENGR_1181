@@ -12,7 +12,7 @@ correctAnswer = 2;
 function playerHealth = playerHealthBar()
 
 if answer ~= correctAnswer
-    PlayerHealth = PlayerHealth - (9/numberofQuestions);
+    PlayerHealth = PlayerHealth - (9/10);
     if playerHealth >= 8.75 && playerHealth <= 9
         %sprite disp will show 9 hearts
     elseif playerHealth >= 8.25 && playerHealth < 8.75
