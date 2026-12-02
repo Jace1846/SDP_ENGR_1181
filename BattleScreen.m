@@ -1,4 +1,3 @@
-% Menu stores each question immediately before its answer.
 questions = string(responses(1:2:end));
 answers = string(responses(2:2:end));
 
