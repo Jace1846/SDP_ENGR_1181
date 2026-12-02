@@ -45,7 +45,7 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 Board(7, 7) = correct_sprite;
 drawScene(menuScene, Board)
 
-text(520, 440, 'Start Battle', 'Color', 'w', 'FontSize', 16);
+text(800, 100, 'Start Battle', 'Color', 'w', 'FontSize', 16);
 
 startBattle = false;
 
