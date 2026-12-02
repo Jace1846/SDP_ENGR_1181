@@ -1,7 +1,6 @@
-% The first answer goes with the first question, and so on.
-questions = ["7 x 8?", "6 x 4?", "9 + 5?", "15 - 8?", "12 / 3?", ...
-             "3 x 5?", "21 / 7?", "18 - 7?", "8 + 9?", "4 x 9?"];
-answers = ["56", "24", "14", "7", "4", "15", "3", "11", "17", "36"];
+% Menu stores each question immediately before its answer.
+questions = string(responses(1:2:end));
+answers = string(responses(2:2:end));
 
 blank_sprite   = 1;
 wall_sprite    = 555;
