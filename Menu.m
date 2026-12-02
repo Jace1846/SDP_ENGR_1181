@@ -31,37 +31,31 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
 
+%create prompts 1-20 for question UI on menu board
+
 prompts = {
-    'Enter Question 1 Prompt: ', 'Enter Question 1 Answer: ', ...
-    'Enter Question 2 Prompt: ', 'Enter Question 2 Answer: ', ...
-    'Enter Question 3 Prompt: ', 'Enter Question 3 Answer: ', ...
-    'Enter Question 4 Prompt: ', 'Enter Question 4 Answer: ', ...
-    'Enter Question 5 Prompt: ', 'Enter Question 5 Answer: ', ...
-    'Enter Question 6 Prompt: ', 'Enter Question 6 Answer: ', ...
-    'Enter Question 7 Prompt: ', 'Enter Question 7 Answer: ', ...
-    'Enter Question 8 Prompt: ', 'Enter Question 8 Answer: ', ...
-    'Enter Question 9 Prompt: ', 'Enter Question 9 Answer: ', ...
+    'Enter Question 1 Prompt: ', 'Enter Question 1 Answer: ', 'Enter Question 2 Prompt: ', ...
+    'Enter Question 2 Answer: ', 'Enter Question 3 Prompt: ', 'Enter Question 3 Answer: ', ...
+    'Enter Question 4 Prompt: ', 'Enter Question 4 Answer: ', 'Enter Question 5 Prompt: ', ...
+    'Enter Question 5 Answer: ', 'Enter Question 6 Prompt: ', 'Enter Question 6 Answer: ', ...
+    'Enter Question 7 Prompt: ', 'Enter Question 7 Answer: ', 'Enter Question 8 Prompt: ', ...
+    'Enter Question 8 Answer: ', 'Enter Question 9 Prompt: ', 'Enter Question 9 Answer: ', ...
     'Enter Question 10 Prompt: ', 'Enter Question 10 Answer: '
 };
-
+%responses will be answers to prompts, have location in this
 responses = cell(1, 20);
 
-% Draw the scene FIRST so the welcome text and prompts show up inside the window
+%draw scene FIRST so welcome text and prompts show up inside window
 drawScene(menuScene, Board)
 text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 14);
 text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
 
-% Text object on the scene that updates with each prompt
+%textbox object in the scene that updates with each input
 promptText = text(100, 520, '', 'Color', 'y', 'FontSize', 14);
 
-% On-screen text box embedded directly in the game figure (press Enter to submit)
+%onscreen text box embedded in game figure (Enter to submit)
 inputBox = uicontrol(menuScene.my_figure, ...
-    'Style', 'edit', ...
-    'Units', 'normalized', ...
-    'Position', [0.15, 0.35, 0.70, 0.06], ...
-    'FontSize', 12, ...
-    'HorizontalAlignment', 'left', ...
-    'Callback', @(src, ~) uiresume(menuScene.my_figure));
+    'Style', 'edit','Units', 'normalized','Position', [0.15, 0.35, 0.70, 0.06],'FontSize', 12, 'HorizontalAlignment', 'left', 'Callback', @(src, ~) uiresume(menuScene.my_figure));
 
 for i = 1:20
     set(promptText, 'String', prompts{i});
@@ -71,8 +65,9 @@ for i = 1:20
     responses{i} = get(inputBox, 'String');
 end
 
-% Remove the text box once all 20 entries are done
+% Remove the text box and prompt text once all 20 entries are done
 delete(inputBox);
+delete(promptText);
 
 % Map back to your original variables
 quest1  = responses{1};  ans1  = responses{2};
@@ -88,13 +83,15 @@ quest10 = responses{19}; ans10 = responses{20};
 
 %---------------Button for the battle to start do not touch!!!!!!
 
-% Put the Start Battle sprite in row 3, column 12.
-Board(3, 12) = correct_sprite;
+% put start battle text and sprite in row 7, column 7 so its out of way for
+% input
+
+
+Board(9, 7) = correct_sprite;
 drawScene(menuScene, Board)
 
-text(780, 100, 'Start Battle', 'Color', 'w', 'FontSize', 16);
-text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 12);
-text(100, 400, 'All flashcards entered! Click Start Battle.', 'Color', 'w', 'FontSize', 12);
+text(400, 550, 'Start Battle', 'Color', 'w', 'FontSize', 16);
+
 
 startBattle = false;
 
@@ -102,7 +99,7 @@ startBattle = false;
 while startBattle == false
     [row, col, button] = getMouseInput(menuScene);
     if button == 1
-        if row == 3 && col == 12
+        if row == 9 && col == 7
             startBattle = true;
         end
     end

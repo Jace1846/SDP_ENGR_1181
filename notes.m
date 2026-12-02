@@ -5,3 +5,11 @@
 %sprites but the searching seems bleak. I have at least one working theory
 %on how to make it work, which shouldn't be too complicated. I should be
 %able to get everything done tomorrow with little resistance. 
+
+%fix menu
+%health sprite
+%player sprite anims
+%enemy sprite anims
+%input healthbar
+%win and lose screens
+%sprite replacements
