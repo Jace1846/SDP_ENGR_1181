@@ -44,6 +44,7 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 % Put the Start Battle sprite in row 7, column 7.
 Board(7, 7) = correct_sprite;
 drawScene(menuScene, Board)
+
 text(520, 440, 'Start Battle', 'Color', 'w', 'FontSize', 16, ...
     'HorizontalAlignment', 'center');
 
