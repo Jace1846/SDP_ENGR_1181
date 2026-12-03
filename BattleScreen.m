@@ -56,13 +56,15 @@ while card <= 10
 
         if key == "return"
             done = true;
+        elseif key == "backspace"
+            if ~isempty(answer)
+                answer(end) = [];
+            end
         elseif length(key) == 1
             answer = [answer key];
-
-            % Erase the old answer text and draw it again with the new letter.
-            delete(answerText)
-            answerText = text(560.5, 1000.5, answer, 'HorizontalAlignment', 'center', 'Color', 'y', 'FontSize', 14);
         end
+
+        answerText.String = answer;
     end
 
     % Show the result in green or red.
