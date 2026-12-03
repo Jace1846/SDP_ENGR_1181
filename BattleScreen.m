@@ -39,6 +39,7 @@ Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
 Board(12:13, 9:12) = 1;
 drawScene(fightScene, Board)
 
+playerHealth=3;
 
 %----fight logic------
 
@@ -67,18 +68,56 @@ while card <= 10
     % Show the result in green or red.
     if answer == answers(card)
         resultText = text(560.5, 280.5, 'You are right!', 'HorizontalAlignment', 'center', 'Color', 'g', 'FontSize', 14);
+        
     else
         resultText = text(560.5, 280.5, "Correct answer: " + answers(card), 'HorizontalAlignment', 'center', ...
             'Color', 'r', 'FontSize', 14);
     end
 
+    if answer ~= answers(card)
+        playerHealth = playerHealth - 0.3;
+        if playerHealth >= 2.51 && playerHealth <= 3
+            Board(2,3) = 731;
+            Board(2,4) = 731;
+            Board(2,5) = 731;
+        elseif playerHealth >= 2.01 && playerHealth < 2.51
+            Board(2,3) = 731;
+            Board(2,4) = 731;
+            Board(2,5) = 730;
+        elseif playerHealth >= 1.51 && playerHealth < 2.01
+            Board(2,3) = 731;
+            Board(2,4) = 731;
+            Board(2,5) = 729;
+        elseif playerHealth >= 1.01 && playerHealth < 1.51
+            Board(2,3) = 731;
+            Board(2,4) = 730;
+            Board(2,5) = 729;
+        elseif playerHealth >= 0.51 && playerHealth < 1.01
+            Board(2,3) = 731;
+            Board(2,4) = 729;
+            Board(2,5) = 729;
+        elseif playerHealth >= 0.01 && playerHealth < 0.51
+            Board(2,3) = 730;
+            Board(2,4) = 729;
+            Board(2,5) = 729;
+        elseif playerHealth <= 0
+            Board(2,3) = 729;
+            Board(2,4) = 729;
+            Board(2,5) = 729;
+        end
+        drawScene(fightScene, Board)
+    end
     pause(2)
-
     % Erase this card's text before drawing the next card.
     if card < 10
         delete(questionText)
         delete(answerText)
         delete(resultText)
     end
+
     card = card + 1;
+
+    
 end
+
+
