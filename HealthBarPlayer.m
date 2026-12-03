@@ -5,14 +5,14 @@
 %this function runs the players health, then displays the appropriate # of
 %hearts in the scene. 
 
-PlayerHealth = 9;
+playerHealth = 3;
 answer = 1;
 correctAnswer = 2;
 
-function playerHealth = playerHealthBar()
+function playerHealthupdate = playerHealthBar(playerHealth)
 
 if answer ~= correctAnswer
-    PlayerHealth = PlayerHealth - (9/10);
+    playerHealth = playerHealth - (3/10);
     if playerHealth >= 8.75 && playerHealth <= 9
         %sprite disp will show 9 hearts
     elseif playerHealth >= 8.25 && playerHealth < 8.75
@@ -52,9 +52,11 @@ if answer ~= correctAnswer
     else
         %sprite disp will show 0 hearts
     end
-    if PlayerHealth <= 0 
+    if playerHealth <= 0 
         gameOver
     end
 end
 
 end
+
+disp(playerHealthupdate)
