@@ -158,9 +158,3 @@ end
 
 % Compare the remaining health after the final card. A tie is a loss.
 
-close(fightScene.my_figure)
-if playerHealth > enemyHealth
-    YouWin
-else
-    YouLost
-end
