@@ -78,7 +78,7 @@ while card <= 10
     end
 
     if answer ~= answers(card)
-        playerHealth = playerHealth - 0.3;
+        playerHealth = round(playerHealth - 0.3, 1);
         if playerHealth >= 2.51 && playerHealth <= 3
             Board(2,3) = 731;
             Board(2,4) = 731;
@@ -110,7 +110,7 @@ while card <= 10
         end
     end
         if answer == answers(card)
-            enemyHealth = enemyHealth - 0.3;
+            enemyHealth = round(enemyHealth - 0.3, 1);
             if enemyHealth >= 2.51 && enemyHealth <= 3
                 Board(2,10) = 731;
                 Board(2,11) = 731;
@@ -156,4 +156,11 @@ while card <= 10
     
 end
 
+% Compare the remaining health after the final card. A tie is a loss.
 
+close(fightScene.my_figure)
+if playerHealth > enemyHealth
+    YouWin
+else
+    YouLost
+end
