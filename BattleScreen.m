@@ -1,6 +1,11 @@
+
+% Jason Did this. Stores every response and question into separate vectors.
+% based on their position in the original vector.
+
 questions = string(responses(1:2:end));
 answers = string(responses(2:2:end));
 
+% Seth Did this. Drawing the layout
 blank_sprite   = 1;
 wall_sprite    = 555;
 player_sprite  = 243;
@@ -42,8 +47,11 @@ drawScene(fightScene, Board)
 playerHealth=3;
 enemyHealth = 3;
 
+
+
 %----fight logic------
 
+%Jason did this. Marks the card in the loop and creates a condition counter
 card = 1;
 while card <= 10
     questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
@@ -51,15 +59,16 @@ while card <= 10
     answer = '';
     done = false;
 
-    % Read keys until the player presses Enter.
+    % Jason Did this. Read keys until the player presses Enter.
     while done == false
         key = getKeyboardInput(fightScene);
 
         if key == "return"
             done = true;
         elseif key == "backspace"
-            if ~isempty(answer)
-                answer(end) = [];
+            numberOfCharacters = length(answer);
+            if numberOfCharacters > 0
+                answer = answer(1:numberOfCharacters - 1);
             end
         elseif length(key) == 1
             answer = [answer key];
@@ -68,7 +77,7 @@ while card <= 10
         answerText.String = answer;
     end
 
-    % Show the result in green or red.
+    % Jason did this. Shows the result in green or red.
     if answer == answers(card)
         resultText = text(560.5, 280.5, 'You are right!', 'HorizontalAlignment', 'center', 'Color', 'g', 'FontSize', 14);
         
@@ -77,6 +86,7 @@ while card <= 10
             'Color', 'r', 'FontSize', 14);
     end
 
+    %Seth did this. Player health math and logic
     if answer ~= answers(card)
         playerHealth = round(playerHealth - 0.3, 1);
         if playerHealth >= 2.51 && playerHealth <= 3
@@ -145,7 +155,8 @@ while card <= 10
         end
         drawScene(fightScene, Board)
     pause(0.5);
-    % Erase this card's text before drawing the next card.
+
+    % Jason did this Erase this card's text before drawing the next card.
     if card < 10
         delete(questionText)
         delete(answerText)

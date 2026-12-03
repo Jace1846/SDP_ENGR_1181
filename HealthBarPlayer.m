@@ -1,9 +1,4 @@
-%Hey folks 
-%beer beer beer
-%Hey folks 
-
-%this function runs the players health, then displays the appropriate # of
-%hearts in the scene. 
+%%%Seth did this whole thing. 
 
 playerHealth = 3;
 answer = 1;
