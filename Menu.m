@@ -31,7 +31,8 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
 
-%create prompts 1-20 for question UI on menu board
+%Seth did this. create prompts 1-20 for question UI on menu board. Stores
+%into a vector
 
 prompts = {
     'Enter Question 1 Prompt: ', 'Enter Question 1 Answer: ', 'Enter Question 2 Prompt: ', ...
@@ -42,6 +43,7 @@ prompts = {
     'Enter Question 8 Answer: ', 'Enter Question 9 Prompt: ', 'Enter Question 9 Answer: ', ...
     'Enter Question 10 Prompt: ', 'Enter Question 10 Answer: '
 };
+
 %responses will be answers to prompts, have location in this
 responses = cell(1, 20);
 
@@ -50,45 +52,43 @@ drawScene(menuScene, Board)
 text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 14);
 text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
 
-%textbox object in the scene that updates with each input
-promptText = text(100, 520, '', 'Color', 'y', 'FontSize', 14);
-
-entryText = text(100, 620, '', 'Color', 'w', 'FontSize', 14, ...
-    'Interpreter', 'none');
-
-% Go through the prompts one at a time.
-for promptNumber = 1:numel(prompts)
-    promptText.String = prompts{promptNumber};
+% Show one prompt at a time.
+for promptNumber = 1:length(prompts)
+    promptText = text(100, 520, prompts{promptNumber}, 'Color', 'y', 'FontSize', 14);
     typedText = '';
-    entryText.String = typedText;
+    entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
+        'Interpreter', 'none');
+    done = false;
 
-    % Keep reading keys until the player presses Enter.
-    while true
+    % Read keys until the player presses Enter.
+    while done == false
         [key, typedCharacter] = getKeyboardInput(menuScene);
 
-        if strcmp(key, 'return')
-            break
-        elseif strcmp(key, 'backspace')
-            typedText = typedText(1:end-1); % Keep everything except the last character.
+        if key == "return"
+            done = true;
+        elseif key == "backspace"
+            numberOfCharacters = length(typedText);
+            if numberOfCharacters > 0
+                typedText = typedText(1:numberOfCharacters - 1);
+            end
         else
             typedText = [typedText typedCharacter];
         end
 
-        entryText.String = typedText;
+        delete(entryText)
+        entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
+            'Interpreter', 'none');
     end
 
     responses{promptNumber} = typedText;
+    delete(promptText)
+    delete(entryText)
 end
 
-delete(entryText);
-delete(promptText);
-
-%---------------Button for the battle to start do not touch!!!!!!
-
-% put start battle text and sprite in row 7, column 7 so its out of way for
+% Jason did this part.
+% put start battle text and sprite in row 7, column 7 so its our of way for
 % input
-
-
+%button for battle start
 Board(9, 7) = 702;
 drawScene(menuScene, Board)
 
