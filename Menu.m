@@ -69,11 +69,8 @@ for promptNumber = 1:numel(prompts)
         if strcmp(key, 'return')
             break
         elseif strcmp(key, 'backspace')
-            if ~isempty(typedText)
-                typedText(end) = []; % Remove the last character.
-            end
-        elseif ~isempty(typedCharacter) && ~any(isstrprop(typedCharacter, 'cntrl'))
-            % Add typed text, including spaces and punctuation.
+            typedText = typedText(1:end-1); % Keep everything except the last character.
+        else
             typedText = [typedText typedCharacter];
         end
 

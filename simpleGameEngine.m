@@ -206,6 +206,10 @@ classdef simpleGameEngine < handle
             end
             key = get(obj.my_figure,'CurrentKey');
             character = get(obj.my_figure,'CurrentCharacter');
+            % Return empty text for keys that do not type a character.
+            if any(isstrprop(character, 'cntrl'))
+                character = '';
+            end
         end
         
         function [row,col,button] = getMouseInput(obj)
