@@ -56,29 +56,31 @@ promptText = text(100, 520, '', 'Color', 'y', 'FontSize', 14);
 entryText = text(100, 620, '', 'Color', 'w', 'FontSize', 14, ...
     'Interpreter', 'none');
 
-for i = 1:numel(prompts)
-    set(promptText, 'String', prompts{i});
-    entry = '';
-    set(entryText, 'String', entry);
+% Go through the prompts one at a time.
+for promptNumber = 1:numel(prompts)
+    promptText.String = prompts{promptNumber};
+    typedText = '';
+    entryText.String = typedText;
 
+    % Keep reading keys until the player presses Enter.
     while true
-        [key, character] = getKeyboardInput(menuScene);
-        switch key
-            case 'return'
-                break
-            case 'backspace'
-                if ~isempty(entry)
-                    entry(end) = [];
-                end
-            otherwise
-                if ~isempty(character) && all(character >= 32 & character ~= 127)
-                    entry = [entry character];
-                end
+        [key, typedCharacter] = getKeyboardInput(menuScene);
+
+        if strcmp(key, 'return')
+            break
+        elseif strcmp(key, 'backspace')
+            if ~isempty(typedText)
+                typedText(end) = []; % Remove the last character.
+            end
+        elseif ~isempty(typedCharacter) && ~any(isstrprop(typedCharacter, 'cntrl'))
+            % Add typed text, including spaces and punctuation.
+            typedText = [typedText typedCharacter];
         end
-        set(entryText, 'String', entry);
+
+        entryText.String = typedText;
     end
 
-    responses{i} = entry;
+    responses{promptNumber} = typedText;
 end
 
 delete(entryText);
