@@ -157,3 +157,8 @@ while card <= 10
 end
 
 
+if playerHealth > enemyHealth
+    YouWin
+else
+    YouLost
+end
