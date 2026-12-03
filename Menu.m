@@ -89,7 +89,7 @@ delete(promptText);
 % input
 
 
-Board(9, 7) = correct_sprite;
+Board(9, 7) = 702;
 drawScene(menuScene, Board)
 
 text(400, 550, 'Start Battle', 'Color', 'w', 'FontSize', 16);
