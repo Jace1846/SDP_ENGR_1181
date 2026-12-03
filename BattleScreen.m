@@ -44,8 +44,8 @@ drawScene(fightScene, Board)
 
 card = 1;
 while card <= 10
-    questionText = text(650, 920, questions(card), 'Color', 'w', 'FontSize', 14);
-    answerText = text(650, 1000, '', 'Color', 'y', 'FontSize', 14);
+    questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
+    answerText = text(560.5, 1000.5, '', 'HorizontalAlignment', 'center', 'Color', 'y', 'FontSize', 14);
     answer = '';
     done = false;
 
@@ -60,15 +60,15 @@ while card <= 10
 
             % Erase the old answer text and draw it again with the new letter.
             delete(answerText)
-            answerText = text(650, 1000, answer, 'Color', 'y', 'FontSize', 14);
+            answerText = text(560.5, 1000.5, answer, 'HorizontalAlignment', 'center', 'Color', 'y', 'FontSize', 14);
         end
     end
 
     % Show the result in green or red.
     if answer == answers(card)
-        resultText = text(110, 760, 'You are right!', 'Color', 'g', 'FontSize', 14);
+        resultText = text(560.5, 280.5, 'You are right!', 'HorizontalAlignment', 'center', 'Color', 'g', 'FontSize', 14);
     else
-        resultText = text(110, 760, "Correct answer: " + answers(card), ...
+        resultText = text(560.5, 280.5, "Correct answer: " + answers(card), 'HorizontalAlignment', 'center', ...
             'Color', 'r', 'FontSize', 14);
     end
 
