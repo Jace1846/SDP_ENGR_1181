@@ -185,10 +185,10 @@ classdef simpleGameEngine < handle
             end
         end
         
-        function key = getKeyboardInput(obj)
+        function [key, character] = getKeyboardInput(obj)
             % getKeyboardInput
             % Input: an SGE scene, which gains focus
-            % Output: next key pressed while scene has focus
+            % Output: key name and optionally the typed character
             % Note: the operation of the program pauses while it waits for input
             % Example:
             %     	k = getKeyboardInput(my_scene);
@@ -205,6 +205,7 @@ classdef simpleGameEngine < handle
                 keydown = waitforbuttonpress;
             end
             key = get(obj.my_figure,'CurrentKey');
+            character = get(obj.my_figure,'CurrentCharacter');
         end
         
         function [row,col,button] = getMouseInput(obj)

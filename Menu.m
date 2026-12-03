@@ -53,33 +53,36 @@ text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w',
 %textbox object in the scene that updates with each input
 promptText = text(100, 520, '', 'Color', 'y', 'FontSize', 14);
 
-%onscreen text box embedded in game figure (Enter to submit)
-inputBox = uicontrol(menuScene.my_figure, ...
-    'Style', 'edit','Units', 'normalized','Position', [0.15, 0.35, 0.70, 0.06],'FontSize', 12, 'HorizontalAlignment', 'left', 'Callback', @(src, ~) uiresume(menuScene.my_figure));
+entryText = text(100, 620, '', 'Color', 'w', 'FontSize', 14, ...
+    'Interpreter', 'none');
 
-for i = 1:20
+for i = 1:numel(prompts)
     set(promptText, 'String', prompts{i});
-    set(inputBox, 'String', '');
-    uicontrol(inputBox);             % Focus cursor inside the on-screen box
-    uiwait(menuScene.my_figure);     % Pause until the user presses Enter
-    responses{i} = get(inputBox, 'String');
+    entry = '';
+    set(entryText, 'String', entry);
+
+    while true
+        [key, character] = getKeyboardInput(menuScene);
+        switch key
+            case 'return'
+                break
+            case 'backspace'
+                if ~isempty(entry)
+                    entry(end) = [];
+                end
+            otherwise
+                if ~isempty(character) && all(character >= 32 & character ~= 127)
+                    entry = [entry character];
+                end
+        end
+        set(entryText, 'String', entry);
+    end
+
+    responses{i} = entry;
 end
 
-% Remove the text box and prompt text once all 20 entries are done
-delete(inputBox);
+delete(entryText);
 delete(promptText);
-
-% Map back to your original variables
-quest1  = responses{1};  ans1  = responses{2};
-quest2  = responses{3};  ans2  = responses{4};
-quest3  = responses{5};  ans3  = responses{6};
-quest4  = responses{7};  ans4  = responses{8};
-quest5  = responses{9};  ans5  = responses{10};
-quest6  = responses{11}; ans6  = responses{12};
-quest7  = responses{13}; ans7  = responses{14};
-quest8  = responses{15}; ans8  = responses{16};
-quest9  = responses{17}; ans9  = responses{18};
-quest10 = responses{19}; ans10 = responses{20};
 
 %---------------Button for the battle to start do not touch!!!!!!
 
