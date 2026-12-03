@@ -156,5 +156,4 @@ while card <= 10
     
 end
 
-% Compare the remaining health after the final card. A tie is a loss.
 
