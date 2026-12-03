@@ -107,6 +107,7 @@ while card <= 10
             Board(2,3) = 729;
             Board(2,4) = 729;
             Board(2,5) = 729;
+    pause(2);
         end
     end
         if answer == answers(card)
@@ -143,7 +144,7 @@ while card <= 10
             drawScene(fightScene, Board)
         end
         drawScene(fightScene, Board)
-    pause(2)
+    pause(0.5);
     % Erase this card's text before drawing the next card.
     if card < 10
         delete(questionText)
