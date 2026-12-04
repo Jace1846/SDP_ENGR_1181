@@ -31,7 +31,8 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
 
-%Seth did this. create prompts 1-20 for question UI on menu board. Stores
+%Seth did this. 
+%create prompts 1-20 for question UI on menu board. Stores
 %into a vector
 
 prompts = {
@@ -44,50 +45,55 @@ prompts = {
     'Enter Question 10 Prompt: ', 'Enter Question 10 Answer: '
 };
 
-%responses will be answers to prompts, have location in this
+%creates a 1x20 array for user input responses, index matches prompt
 responses = cell(1, 20);
 
-%draw scene FIRST so welcome text and prompts show up inside window
+%draw scene FIRST so welcome text and prompts show up on window
 drawScene(menuScene, Board)
 text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 14);
 text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
 
-% Show one prompt at a time.
+% Show and gather info for one prompt at a time
 for promptNumber = 1:length(prompts)
-    promptText = text(100, 520, prompts{promptNumber}, 'Color', 'y', 'FontSize', 14);
-    typedText = '';
+    promptText = text(100, 520, prompts{promptNumber}, 'Color', 'y', 'FontSize', 14); %create prompt display
+    typedText = ''; %create empty spot for input
     entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
         'Interpreter', 'none');
+    %interpreter, none makes it so inputs for ^ or _ don't have impact on
+    %code
     done = false;
 
-    % Read keys until the player presses Enter.
+    %read key entries until the player presses enter or backspace.
     while done == false
         [key, typedCharacter] = getKeyboardInput(menuScene);
 
         if key == "return"
             done = true;
         elseif key == "backspace"
-            numberOfCharacters = length(typedText);
+            numberOfCharacters = length(typedText); %define that #of characters 
+            %the length of the prompt typed
             if numberOfCharacters > 0
-                typedText = typedText(1:numberOfCharacters - 1);
+                typedText = typedText(1:numberOfCharacters - 1); %backspace function. %ofChrtrs msut be more than 0
             end
         else
-            typedText = [typedText typedCharacter];
+            typedText = [typedText typedCharacter]; %redefine answer and input
         end
 
+        %refreshes scene with input displayed for each keystroke
         delete(entryText)
         entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
             'Interpreter', 'none');
     end
 
+    %save the entry
     responses{promptNumber} = typedText;
     delete(promptText)
     delete(entryText)
 end
 
 % Jason did this part.
-% put start battle text and sprite in row 7, column 7 so its our of way for
-% input
+% put start battle text and sprite in row 9, column 7 so its centered once
+% prompt box is cleared
 %button for battle start
 Board(9, 7) = 702;
 drawScene(menuScene, Board)
@@ -106,3 +112,4 @@ while startBattle == false
         end
     end
 end
+
