@@ -44,7 +44,7 @@ Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
 Board(12:13, 9:12) = 1;
 drawScene(fightScene, Board)
 
-playerHealth=3; %defining starting health for player and enemy
+playerHealth = 3; %defining starting health for player and enemy
 enemyHealth = 3;
 
 
