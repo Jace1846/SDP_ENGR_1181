@@ -31,7 +31,8 @@ Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
 
-%Seth did this. create prompts 1-20 for question UI on menu board. Stores
+%Seth did this. 
+%create prompts 1-20 for question UI on menu board. Stores
 %into a vector
 
 prompts = {
@@ -47,7 +48,7 @@ prompts = {
 %responses will be answers to prompts, have location in this
 responses = cell(1, 20);
 
-%draw scene FIRST so welcome text and prompts show up inside window
+%draw scene FIRST so welcome text and prompts show up on window
 drawScene(menuScene, Board)
 text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 14);
 text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
@@ -60,19 +61,20 @@ for promptNumber = 1:length(prompts)
         'Interpreter', 'none');
     done = false;
 
-    % Read keys until the player presses Enter.
+    %read key entries until the player presses enter or backspace.
     while done == false
         [key, typedCharacter] = getKeyboardInput(menuScene);
 
         if key == "return"
             done = true;
         elseif key == "backspace"
-            numberOfCharacters = length(typedText);
+            numberOfCharacters = length(typedText); %define that #of characters 
+            %the length of the prompt typed
             if numberOfCharacters > 0
-                typedText = typedText(1:numberOfCharacters - 1);
+                typedText = typedText(1:numberOfCharacters - 1); %backspace function
             end
         else
-            typedText = [typedText typedCharacter];
+            typedText = [typedText typedCharacter]; %define typedText as length of propmt
         end
 
         delete(entryText)
@@ -86,8 +88,8 @@ for promptNumber = 1:length(prompts)
 end
 
 % Jason did this part.
-% put start battle text and sprite in row 7, column 7 so its our of way for
-% input
+% put start battle text and sprite in row 9, column 7 so its centered once
+% prompt box is cleared
 %button for battle start
 Board(9, 7) = 702;
 drawScene(menuScene, Board)
