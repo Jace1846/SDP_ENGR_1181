@@ -2,7 +2,7 @@
 % Jason Did this. Stores every response and question into separate vectors.
 % based on their position in the original vector.
 
-questions = string(responses(1:2:end));
+questions = string(responses(1:2:end)); 
 answers = string(responses(2:2:end));
 
 % Seth Did this. Drawing the layout
@@ -44,7 +44,7 @@ Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
 Board(12:13, 9:12) = 1;
 drawScene(fightScene, Board)
 
-playerHealth=3;
+playerHealth=3; %defining starting health for player and enemy
 enemyHealth = 3;
 
 
@@ -117,7 +117,6 @@ while card <= 10
             Board(2,3) = 729;
             Board(2,4) = 729;
             Board(2,5) = 729;
-    pause(2);
         end
     end
         if answer == answers(card)
@@ -156,7 +155,7 @@ while card <= 10
         drawScene(fightScene, Board)
     pause(0.5);
 
-    % Jason did this Erase this card's text before drawing the next card.
+    % Jason did this Erase visible card's text before drawing the next card.
     if card < 10
         delete(questionText)
         delete(answerText)
