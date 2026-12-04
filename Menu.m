@@ -79,7 +79,7 @@ for promptNumber = 1:length(prompts)
             typedText = [typedText typedCharacter]; %redefine answer and input
         end
 
-        %refreshes scene with input displayed
+        %refreshes scene with input displayed for each keystroke
         delete(entryText)
         entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
             'Interpreter', 'none');

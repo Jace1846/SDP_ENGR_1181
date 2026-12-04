@@ -88,7 +88,7 @@ while card <= 10
 
     %Seth did this. Player health math and logic
     if answer ~= answers(card)
-        playerHealth = round(playerHealth - 0.3, 1);
+        playerHealth = playerHealth - 0.3;
         if playerHealth >= 2.51 && playerHealth <= 3
             Board(2,3) = 731;
             Board(2,4) = 731;
@@ -121,7 +121,7 @@ while card <= 10
         pause(2.0);
     end
         if answer == answers(card)
-            enemyHealth = round(enemyHealth - 0.3, 1);
+            enemyHealth = enemyHealth - 0.3;
             if enemyHealth >= 2.51 && enemyHealth <= 3
                 Board(2,10) = 731;
                 Board(2,11) = 731;
