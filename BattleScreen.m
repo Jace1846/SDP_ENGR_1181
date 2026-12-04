@@ -118,6 +118,7 @@ while card <= 10
             Board(2,4) = 729;
             Board(2,5) = 729;
         end
+        pause(2.0);
     end
         if answer == answers(card)
             enemyHealth = round(enemyHealth - 0.3, 1);
