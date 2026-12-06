@@ -56,6 +56,9 @@ play(battleMusic);
 [enemyAttackSound, enemyAttackRate] = audioread('Sounds/Rapid_Plasma_Burst.wav');
 enemyAttackAudio = audioplayer(enemyAttackSound, enemyAttackRate);
 
+[playerAttackSound, playerAttackRate] = audioread('Sounds/frying-pan-smack.wav');
+playerAttackAudio = audioplayer(playerAttackSound, playerAttackRate);
+
 card = 1;
 while card <= questionCount
     questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
@@ -161,6 +164,7 @@ while card <= questionCount
             Board(6,7) = 1;
             Board(6,9) = 314;
             drawScene(fightScene, Board)
+            play(playerAttackAudio);
             pause(0.2);
 
             % Put the player back before drawing the updated hearts.
@@ -215,4 +219,5 @@ while card <= questionCount
 end
 
 stop(enemyAttackAudio);
+stop(playerAttackAudio);
 stop(battleMusic);
