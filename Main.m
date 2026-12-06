@@ -1,3 +1,6 @@
+clc
+clear
+
 
 Menu
 BattleScreen
