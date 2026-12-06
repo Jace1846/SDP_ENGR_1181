@@ -6,13 +6,15 @@
 %on how to make it work, which shouldn't be too complicated. I should be
 %able to get everything done tomorrow with little resistance. 
 
-%fix menu
-%health sprite
+%fix menu - DONE!
+%health sprite - DONE!
 %player sprite anims
 %enemy sprite anims
-%input healthbar
-%win and lose screens
-%sprite replacements
+%input healthbar - DONE!
+%win and lose screens - DONE!
+%sprite replacements - DONE!
+
+
 
 
 if answer == answers(card)
