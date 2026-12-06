@@ -45,8 +45,9 @@ prompts = {
     'Enter Question 10 Prompt: ', 'Enter Question 10 Answer: '
 };
 
-%creates a 1x20 array for user input responses, index matches prompt
-responses = cell(1, 20);
+% Ask how many flashcards to use and save two responses for each one.
+questionCount = input('How many questions? Enter a whole number from 1 to 10: ');
+responses = cell(1, 2 * questionCount);
 
 %draw scene FIRST so welcome text and prompts show up on window
 drawScene(menuScene, Board)
@@ -54,7 +55,7 @@ text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 14);
 text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
 
 % Show and gather info for one prompt at a time
-for promptNumber = 1:length(prompts)
+for promptNumber = 1:2 * questionCount
     promptText = text(100, 520, prompts{promptNumber}, 'Color', 'y', 'FontSize', 14); %create prompt display
     typedText = ''; %create empty spot for input
     entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...

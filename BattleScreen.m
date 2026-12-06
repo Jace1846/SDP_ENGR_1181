@@ -53,15 +53,15 @@ enemyHealth = 3;
 
 %Jason did this. Marks the card in the loop and creates a condition counter
 card = 1;
-while card <= 10
+while card <= questionCount
     questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
-    answerText = text(560.5, 1000.5, '', 'HorizontalAlignment', 'center', 'Color', 'y', 'FontSize', 14);
+    answerText = text(560.5, 1000.5, '', 'HorizontalAlignment', 'center', 'Color', 'y', 'FontSize', 14, 'Interpreter', 'none');
     answer = '';
     done = false;
 
     % Jason Did this. Read keys until the player presses Enter.
     while done == false
-        key = getKeyboardInput(fightScene);
+        [key, typedCharacter] = getKeyboardInput(fightScene);
 
         if key == "return"
             done = true;
@@ -70,8 +70,8 @@ while card <= 10
             if numberOfCharacters > 0
                 answer = answer(1:numberOfCharacters - 1);
             end
-        elseif length(key) == 1
-            answer = [answer key];
+        else
+            answer = [answer typedCharacter];
         end
 
         answerText.String = answer;
@@ -118,9 +118,29 @@ while card <= 10
             Board(2,4) = 729;
             Board(2,5) = 729;
         end
-        pause(2.0);
+        pause(1.0);
     end
         if answer == answers(card)
+            % Move the player up and to the right toward the enemy.
+            Board(8,4) = 1;
+            Board(7,5) = 314;
+            drawScene(fightScene, Board)
+            pause(0.12);
+
+            Board(7,5) = 1;
+            Board(6,7) = 314;
+            drawScene(fightScene, Board)
+            pause(0.12);
+
+            Board(6,7) = 1;
+            Board(6,9) = 314;
+            drawScene(fightScene, Board)
+            pause(0.2);
+
+            % Put the player back before drawing the updated hearts.
+            Board(6,9) = 1;
+            Board(8,4) = 314;
+
             enemyHealth = enemyHealth - 0.3;
             if enemyHealth >= 2.51 && enemyHealth <= 3
                 Board(2,10) = 731;
@@ -157,7 +177,7 @@ while card <= 10
     pause(0.5);
 
     % Jason did this Erase visible card's text before drawing the next card.
-    if card < 10
+    if card < questionCount
         delete(questionText)
         delete(answerText)
         delete(resultText)
