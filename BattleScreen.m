@@ -20,7 +20,7 @@ full_heart = 731;
 half_heart = 730;
 zero_heart = 729;
 
-fightScene = simpleGameEngine('Sprite/retro_pack.png', 16,16,5);
+fightScene = menuScene;
 
 Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,417,731,731,731,417,417,417,417,731,731,731,417,555;
@@ -36,11 +36,6 @@ Board = [555, 555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,1,1,1,1,1,1,1,1,1,1,1,1,555;
     555,1,1,1,1,1,1,1,1,1,1,1,1,555;
     555,555,555,555,555,555,555,555,555,555,555,555,555,555];
-
-
-
-
-
 Board(12:13, 9:12) = 1;
 drawScene(fightScene, Board)
 
@@ -52,6 +47,12 @@ enemyHealth = 3;
 %----fight logic------
 
 %Jason did this. Marks the card in the loop and creates a condition counter
+% Play background music while the player answers questions.
+
+[music, sampleRate] = audioread('Sounds/newbattle.wav');
+battleMusic = audioplayer(music, sampleRate);
+play(battleMusic);
+
 card = 1;
 while card <= questionCount
     questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
@@ -209,4 +210,4 @@ while card <= questionCount
     
 end
 
-
+stop(battleMusic);

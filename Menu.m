@@ -19,23 +19,23 @@ menuScene = simpleGameEngine('Sprite/retro_pack.png', 16,16,5);
 Board = [1,1,1,1,1,1,1,1,1,1,1,1,1,1;
     1,1,1,1,1,1,1,1,1,1,1,1,1,1;
     1,1,1,1,1,1,1,1,1,1,1,1,1,1;
-1,1,1,1,1,1,1,1,1,1,1,1,1,1;    
-1,1,1,1,1,1,1,1,1,1,1,1,1,1;
-1,1,1,1,1,1,1,1,1,1,1,1,1,1;    
-1,1,1,1,1,1,1,1,1,1,1,1,1,1;    
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
 1,1,1,1,1,1,1,1,1,1,1,1,1,1;
-1,1,1,1,1,1,1,1,1,1,1,1,1,1;];
+1,1,1,1,1,1,1,1,1,1,1,1,1,1;
+1,1,1,1,1,1,1,1,1,1,1,1,1,1;
+1,1,1,1,1,1,1,1,1,1,1,1,1,1;
+1,1,1,1,1,1,1,1,1,1,1,1,1,1;
+1,1,1,1,1,1,1,1,1,1,1,1,1,1];
 
 %Seth did this. 
-%create prompts 1-20 for question UI on menu board. Stores
-%into a vector
+% Ask for the question count, then each question and answer.
 
 prompts = {
+    'How many questions (1-10)?', ...
     'Enter Question 1 Prompt: ', 'Enter Question 1 Answer: ', 'Enter Question 2 Prompt: ', ...
     'Enter Question 2 Answer: ', 'Enter Question 3 Prompt: ', 'Enter Question 3 Answer: ', ...
     'Enter Question 4 Prompt: ', 'Enter Question 4 Answer: ', 'Enter Question 5 Prompt: ', ...
@@ -45,20 +45,27 @@ prompts = {
     'Enter Question 10 Prompt: ', 'Enter Question 10 Answer: '
 };
 
-% Ask how many flashcards to use and save two responses for each one.
-questionCount = input('How many questions? Enter a whole number from 1 to 10: ');
-responses = cell(1, 2 * questionCount);
+% The first prompt asks for the number of questions.
+questionChoices = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+questionCount = 0;
+promptNumber = 1;
 
 %draw scene FIRST so welcome text and prompts show up on window
 drawScene(menuScene, Board)
-text(100, 300, 'Welcome to FLASH FIGHT!', 'Color', 'w', 'FontSize', 14);
-text(100, 400, 'Enter your flashcard questions and answers below', 'Color', 'w', 'FontSize', 12);
+
+% Play 8-Bit Curious Theme by emanresU during the menu.
+[menuTrack, menuSampleRate] = audioread('Sounds/curious_theme.wav');
+menuMusic = audioplayer(menuTrack, menuSampleRate);
+play(menuMusic);
+
+welcomeText = text(560.5, 300, 'Welcome to FLASH FIGHT!', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
+instructionsText = text(560.5, 400, 'Type your response and press Enter', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 12);
 
 % Show and gather info for one prompt at a time
-for promptNumber = 1:2 * questionCount
-    promptText = text(100, 520, prompts{promptNumber}, 'Color', 'y', 'FontSize', 14); %create prompt display
+while promptNumber <= 1 + 2 * questionCount
+    promptText = text(560.5, 520, prompts{promptNumber}, 'HorizontalAlignment', 'center', 'Color', 'y', 'FontSize', 14);
     typedText = ''; %create empty spot for input
-    entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
+    entryText = text(560.5, 600, typedText, 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14, ...
         'Interpreter', 'none');
     %interpreter, none makes it so inputs for ^ or _ don't have impact on
     %code
@@ -82,12 +89,25 @@ for promptNumber = 1:2 * questionCount
 
         %refreshes scene with input displayed for each keystroke
         delete(entryText)
-        entryText = text(100, 620, typedText, 'Color', 'w', 'FontSize', 14, ...
+        entryText = text(560.5, 600, typedText, 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14, ...
             'Interpreter', 'none');
     end
 
-    %save the entry
-    responses{promptNumber} = typedText;
+    if promptNumber == 1
+        % Match the typed number to one of the ten choices.
+        for number = 1:10
+            if typedText == questionChoices(number)
+                questionCount = number;
+                responses = cell(1, 2 * questionCount);
+                promptNumber = 2;
+                break
+            end
+        end
+    else
+        % The first prompt was the count, so responses start one slot later.
+        responses{promptNumber - 1} = typedText;
+        promptNumber = promptNumber + 1;
+    end
     delete(promptText)
     delete(entryText)
 end
@@ -99,7 +119,7 @@ end
 Board(9, 7) = 702;
 drawScene(menuScene, Board)
 
-text(400, 550, 'Start Battle', 'Color', 'w', 'FontSize', 16);
+startText = text(520.5, 600, 'Start Battle', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 16);
 
 
 startBattle = false;
@@ -114,3 +134,9 @@ while startBattle == false
     end
 end
 
+stop(menuMusic);
+
+% Remove the menu labels before the battle starts.
+delete(welcomeText)
+delete(instructionsText)
+delete(startText)
