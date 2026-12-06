@@ -32,3 +32,7 @@ Board = [555,555,555,555,555,555,555,555,555,555,555,555,555,555;
 
 drawScene(wonScene, Board)
 
+% Play the victory sound once.
+[winSound, winSampleRate] = audioread('Sounds/8bit_Happy_Victory.wav');
+winAudio = audioplayer(winSound, winSampleRate);
+play(winAudio);
