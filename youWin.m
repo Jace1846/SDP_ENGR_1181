@@ -1,5 +1,4 @@
-clc
-clear
+
 
 % lets go 
 
