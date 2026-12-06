@@ -89,7 +89,7 @@ while card <= questionCount
 
     %Seth did this. Player health math and logic
     if answer ~= answers(card)
-        playerHealth = playerHealth - 0.3;
+        playerHealth = (playerHealth - (3/questionCount));
         if playerHealth >= 2.51 && playerHealth <= 3
             Board(2,3) = 731;
             Board(2,4) = 731;
@@ -163,7 +163,7 @@ while card <= questionCount
             Board(6,9) = 1;
             Board(8,4) = 314;
 
-            enemyHealth = enemyHealth - 0.3;
+            enemyHealth = (enemyHealth - (3/questionCount));
             if enemyHealth >= 2.51 && enemyHealth <= 3
                 Board(2,10) = 731;
                 Board(2,11) = 731;
