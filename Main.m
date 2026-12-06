@@ -3,13 +3,14 @@ clear
 
 
 Menu
+
+while true
+
 BattleScreen
 
 %Jason made this
 %compares health of characters when questions end, chooses end screen
 %accordingly
-
-while true
 
 if playerHealth > enemyHealth
     youWin
@@ -44,6 +45,10 @@ while ~nextBattle && ~quit
     end
 end
 
-run Main.m
+% Close the old game windows before starting the next battle.
+close(activeScene.my_figure);
+if isgraphics(fightScene.my_figure)
+    close(fightScene.my_figure);
+end
 
 end
