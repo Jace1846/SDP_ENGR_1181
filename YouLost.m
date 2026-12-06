@@ -16,6 +16,10 @@ Board = [555,555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,555,555,555,555,555,555,555,555,555,555,555,555,555];
 
 drawScene(lostScene, Board)
+% Show the hint when the board redraws with the buttons.
+testingHint = text(560.5, 855.5, 'if you are testing see what happens if you win ; )', ...
+    'Color', 'w', 'FontSize', 12, 'HorizontalAlignment', 'center', 'Visible', 'off');
+addlistener(lostScene.my_image, 'CData', 'PostSet', @(~, ~) set(testingHint, 'Visible', 'on'));
 
 % Play the loss sound once.
 [lossSound, lossSampleRate] = audioread('Sounds/Taco_Bell_Bong_Boosted_Extended.wav');

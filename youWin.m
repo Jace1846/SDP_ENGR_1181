@@ -31,6 +31,10 @@ Board = [555,555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,555,555,555,555,555,555,555,555,555,555,555,555,555];
 
 drawScene(wonScene, Board)
+% Show the hint when the board redraws with the buttons.
+testingHint = text(560.5, 855.5, 'if you are testing see what happens if you lose ; )', ...
+    'Color', 'w', 'FontSize', 12, 'HorizontalAlignment', 'center', 'Visible', 'off');
+addlistener(wonScene.my_image, 'CData', 'PostSet', @(~, ~) set(testingHint, 'Visible', 'on'));
 
 % Play the victory sound once.
 [winSound, winSampleRate] = audioread('Sounds/8bit_Happy_Victory.wav');
