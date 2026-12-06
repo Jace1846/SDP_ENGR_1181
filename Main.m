@@ -1,3 +1,6 @@
+clc
+clear
+
 
 Menu
 BattleScreen
@@ -16,6 +19,7 @@ else
     activeScene = lostScene;
 end
 
+pause(3)
 
 Board(10, 4) = 702;
 Board(10,10) = 702;
