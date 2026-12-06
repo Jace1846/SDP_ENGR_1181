@@ -53,6 +53,9 @@ enemyHealth = 3;
 battleMusic = audioplayer(music, sampleRate);
 play(battleMusic);
 
+[enemyAttackSound, enemyAttackRate] = audioread('Sounds/Rapid_Plasma_Burst.wav');
+enemyAttackAudio = audioplayer(enemyAttackSound, enemyAttackRate);
+
 card = 1;
 while card <= questionCount
     questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
@@ -129,6 +132,7 @@ while card <= questionCount
             origSprites(k) = Board(coords(k,1), coords(k,2));
         end
 
+        play(enemyAttackAudio);
         for k = 1:size(coords, 1)
             Board(coords(k,1), coords(k,2)) = 383;
             drawScene(fightScene, Board);
@@ -210,4 +214,5 @@ while card <= questionCount
     
 end
 
+stop(enemyAttackAudio);
 stop(battleMusic);
