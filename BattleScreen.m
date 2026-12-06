@@ -47,6 +47,12 @@ enemyHealth = 3;
 %----fight logic------
 
 %Jason did this. Marks the card in the loop and creates a condition counter
+% Play background music while the player answers questions.
+
+[music, sampleRate] = audioread('Sounds/newbattle.wav');
+battleMusic = audioplayer(music, sampleRate);
+play(battleMusic);
+
 card = 1;
 while card <= questionCount
     questionText = text(560.5, 920.5, questions(card), 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
@@ -183,4 +189,4 @@ while card <= questionCount
     
 end
 
-
+stop(battleMusic);

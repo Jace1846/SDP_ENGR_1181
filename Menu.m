@@ -52,6 +52,12 @@ promptNumber = 1;
 
 %draw scene FIRST so welcome text and prompts show up on window
 drawScene(menuScene, Board)
+
+% Play 8-Bit Curious Theme by emanresU during the menu.
+[menuTrack, menuSampleRate] = audioread('Sounds/curious_theme.wav');
+menuMusic = audioplayer(menuTrack, menuSampleRate);
+play(menuMusic);
+
 welcomeText = text(560.5, 300, 'Welcome to FLASH FIGHT!', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 14);
 instructionsText = text(560.5, 400, 'Type your response and press Enter', 'HorizontalAlignment', 'center', 'Color', 'w', 'FontSize', 12);
 
@@ -127,6 +133,8 @@ while startBattle == false
         end
     end
 end
+
+stop(menuMusic);
 
 % Remove the menu labels before the battle starts.
 delete(welcomeText)
