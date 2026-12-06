@@ -16,3 +16,8 @@ Board = [555,555,555,555,555,555,555,555,555,555,555,555,555,555;
     555,555,555,555,555,555,555,555,555,555,555,555,555,555];
 
 drawScene(lostScene, Board)
+
+% Play the loss sound once.
+[lossSound, lossSampleRate] = audioread('Sounds/Taco_Bell_Bong_Boosted_Extended.wav');
+lossAudio = audioplayer(lossSound, lossSampleRate);
+play(lossAudio);
